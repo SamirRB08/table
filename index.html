@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablas en HTML - Presentación Educativa</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'mono': ['JetBrains Mono', 'monospace'],
+            'display': ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .code-block {
+      background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
+      border-left: 4px solid #7c3aed;
+    }
+    .tag { color: #f472b6; }
+    .attr { color: #38bdf8; }
+    .value { color: #a3e635; }
+    .comment { color: #6b7280; }
+    .slide-indicator {
+      transition: all 0.3s ease;
+    }
+    .slide-indicator.active {
+      background: #7c3aed;
+      width: 32px;
+    }
+    .table-demo {
+      border-collapse: collapse;
+    }
+    .table-demo th, .table-demo td {
+      border: 1px solid #4c1d95;
+      padding: 8px 16px;
+    }
+    .table-demo th {
+      background: #4c1d95;
+    }
+    .table-demo td {
+      background: #1e1b4b;
+    }
+    .highlight-box {
+      background: linear-gradient(135deg, #7c3aed20 0%, #4c1d9520 100%);
+      border: 1px solid #7c3aed;
+    }
+    .arrow-pointer {
+      animation: bounce 1s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(5px); }
+    }
+    .glow-text {
+      text-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-slate-900 font-display text-white overflow-hidden">
+  <div id="presentation" class="h-full w-full flex flex-col"><!-- Navigation Header -->
+   <header class="flex items-center justify-between px-8 py-4 bg-slate-900/80 backdrop-blur border-b border-slate-700/50">
+    <div class="flex items-center gap-3">
+     <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+      </svg>
+     </div><span class="text-sm font-medium text-slate-400">Tablas en HTML</span>
+    </div>
+    <div class="flex items-center gap-2" id="slideIndicators"></div>
+    <div class="flex items-center gap-2 text-sm text-slate-400"><span id="currentSlideNum">1</span>/<span id="totalSlides">10</span>
+    </div>
+   </header><!-- Slide Container -->
+   <main class="flex-1 overflow-hidden relative">
+    <div id="slidesContainer" class="h-full"></div>
+   </main><!-- Navigation Footer -->
+   <footer class="flex items-center justify-between px-8 py-4 bg-slate-900/80 backdrop-blur border-t border-slate-700/50"><button id="prevBtn" class="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+     </svg> Anterior </button>
+    <div class="flex gap-2"><kbd class="px-2 py-1 text-xs rounded bg-slate-800 text-slate-400">←</kbd> <kbd class="px-2 py-1 text-xs rounded bg-slate-800 text-slate-400">→</kbd> <span class="text-xs text-slate-500 ml-2">para navegar</span>
+    </div><button id="nextBtn" class="flex items-center gap-2 px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-500 transition-colors"> Siguiente 
+     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+     </svg></button>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: "Tablas en HTML",
+      subtitle: "Estructura, etiquetas y ejemplos prácticos",
+      primary_color: "#0f172a",
+      secondary_color: "#1e1b4b",
+      text_color: "#f8fafc",
+      accent_color: "#7c3aed",
+      highlight_color: "#a855f7",
+      font_family: "Space Grotesk",
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+    let currentSlide = 0;
+
+    const slides = [
+      // Slide 1 - Portada
+      {
+        id: 'cover',
+        content: `
+          <div class="h-full flex flex-col items-center justify-center text-center px-8" style="background: radial-gradient(ellipse at center, #1e1b4b 0%, #0f172a 70%);">
+            <div class="mb-8">
+              <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-violet-500/10 border border-violet-500/30 mb-8">
+                <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span class="text-violet-300 font-medium">Curso de HTML</span>
+              </div>
+            </div>
+            <h1 id="mainTitle" class="text-6xl font-bold mb-6 glow-text bg-gradient-to-r from-white via-violet-200 to-purple-300 bg-clip-text text-transparent">
+              Tablas en HTML
+            </h1>
+            <p id="mainSubtitle" class="text-2xl text-slate-300 mb-12">Estructura, etiquetas y ejemplos prácticos</p>
+            <div class="flex gap-4 text-sm text-slate-500">
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                10 diapositivas
+              </span>
+              <span>•</span>
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                </svg>
+                Nivel básico
+              </span>
+            </div>
+          </div>
+        `
+      },
+      // Slide 2 - ¿Qué es una tabla?
+      {
+        id: 'what-is-table',
+        content: `
+          <div class="h-full flex flex-col p-12" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
+            <div class="flex items-center gap-4 mb-8">
+              <div class="w-12 h-12 rounded-xl bg-violet-500/20 flex items-center justify-center">
+                <span class="text-2xl">📊</span>
+              </div>
+              <h2 class="text-4xl font-bold">¿Qué es una tabla?</h2>
+            </div>
+            
+            <div class="flex-1 grid grid-cols-2 gap-8">
+              <div class="space-y-6">
+                <div class="highlight-box rounded-xl p-6">
+                  <p class="text-xl text-slate-200 leading-relaxed">
+                    Una tabla HTML es un elemento que permite <span class="text-violet-400 font-semibold">organizar datos en filas y columnas</span>, creando una estructura de celdas similar a una hoja de cálculo.
+                  </p>
+                </div>
+                
+                <div class="space-y-4">
+                  <h3 class="text-xl font-semibold text-violet-300 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                    </svg>
+                    3 Etiquetas Base
+                  </h3>
+                  
+                  <div class="space-y-3">
+                    <div class="flex items-start gap-4 p-4 rounded-lg bg-slate-800/50 border border-slate-700">
+                      <code class="px-3 py-1 rounded bg-pink-500/20 text-pink-400 font-mono">&lt;table&gt;</code>
+                      <p class="text-slate-300">Define el contenedor principal de la tabla</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-lg bg-slate-800/50 border border-slate-700">
+                      <code class="px-3 py-1 rounded bg-cyan-500/20 text-cyan-400 font-mono">&lt;tr&gt;</code>
+                      <p class="text-slate-300"><strong>Table Row</strong> - Define una fila de la tabla</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-lg bg-slate-800/50 border border-slate-700">
+                      <code class="px-3 py-1 rounded bg-lime-500/20 text-lime-400 font-mono">&lt;td&gt;</code>
+                      <p class="text-slate-300"><strong>Table Data</strong> - Define una celda de datos</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex flex-col items-center justify-center">
+                <div class="relative">
+                  <div class="absolute -inset-4 bg-violet-500/10 rounded-2xl blur-xl"></div>
+                  <table class="table-demo relative text-lg">
+                    <tr>
+                      <td class="text-center">Celda 1</td>
+                      <td class="text-center">Celda 2</td>
+                      <td class="text-center">Celda 3</td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">Celda 4</td>
+                      <td class="text-center">Celda 5</td>
+                      <td class="text-center">Celda 6</td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">Celda 7</td>
+                      <td class="text-center">Celda 8</td>
+                      <td class="text-center">Celda 9</td>
+                    </tr>
+                  </table>
+                </div>
+                <p class="mt-6 text-sm text-slate-400 flex items-center gap-2">
+                  <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  3 filas × 3 columnas = 9 celdas
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      // Slide 3 - Ejemplo 1: Tabla básica
+      {
+        id: 'basic-table',
+        content: `
+          <div class="h-full flex flex-col p-12" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold">1</div>
+              <h2 class="text-3xl font-bold">Tabla Básica</h2>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-sm">Ejemplo</span>
+            </div>
+            
+            <div class="flex-1 grid grid-cols-2 gap-8">
+              <div class="space-y-4">
+                <div class="flex items-center gap-2 text-slate-400 mb-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                  </svg>
+                  <span class="font-mono text-sm">index.html</span>
+                </div>
+                <div class="code-block rounded-xl p-6 font-mono text-sm leading-relaxed overflow-auto">
+<pre><span class="tag">&lt;table</span> <span class="attr">border</span>=<span class="value">"1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Fila 1, Celda 1<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Fila 1, Celda 2<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Fila 2, Celda 1<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Fila 2, Celda 2<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+                </div>
+                
+                <div class="flex items-start gap-3 p-4 rounded-lg bg-amber-500/10 border border-amber-500/30">
+                  <svg class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <div>
+                    <p class="text-amber-200 font-medium">¿Por qué border="1"?</p>
+                    <p class="text-amber-200/70 text-sm mt-1">Este atributo muestra los bordes de la tabla sin necesidad de CSS. Ideal para visualizar la estructura mientras aprendes.</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2 text-slate-400 mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                  <span class="text-sm font-medium">Resultado Visual</span>
+                </div>
+                
+                <div class="flex-1 flex items-center justify-center bg-white/5 rounded-xl p-8 border border-slate-700">
+                  <table style="border-collapse: collapse; font-size: 1.1rem;">
+                    <tr>
+                      <td style="border: 2px solid #6366f1; padding: 12px 20px; background: #1e1b4b;">Fila 1, Celda 1</td>
+                      <td style="border: 2px solid #6366f1; padding: 12px 20px; background: #1e1b4b;">Fila 1, Celda 2</td>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #6366f1; padding: 12px 20px; background: #1e1b4b;">Fila 2, Celda 1</td>
+                      <td style="border: 2px solid #6366f1; padding: 12px 20px; background: #1e1b4b;">Fila 2, Celda 2</td>
+                    </tr>
+                  </table>
+                </div>
+                
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                  <div class="flex items-center gap-2 p-3 rounded-lg bg-slate-800/50">
+                    <span class="w-3 h-3 rounded bg-pink-400"></span>
+                    <span class="text-sm text-slate-300">&lt;table&gt; = Contenedor</span>
+                  </div>
+                  <div class="flex items-center gap-2 p-3 rounded-lg bg-slate-800/50">
+                    <span class="w-3 h-3 rounded bg-cyan-400"></span>
+                    <span class="text-sm text-slate-300">&lt;tr&gt; = Fila</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      // Slide 4 - Encabezados con <th>
+      {
+        id: 'th-headers',
+        content: `
+          <div class="h-full flex flex-col p-12" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 font-bold">2</div>
+              <h2 class="text-3xl font-bold">Encabezados con &lt;th&gt;</h2>
+              <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-sm">Ejemplo</span>
+            </div>
+            
+            <div class="flex-1 grid grid-cols-2 gap-8">
+              <div class="space-y-4">
+                <div class="flex items-start gap-3 p-4 rounded-lg bg-violet-500/10 border border-violet-500/30 mb-4">
+                  <span class="text-2xl">💡</span>
+                  <div>
+                    <p class="text-violet-200 font-medium">&lt;th&gt; vs &lt;td&gt;</p>
+                    <p class="text-violet-200/70 text-sm mt-1"><span class="font-mono bg-slate-800 px-1 rounded">&lt;th&gt;</span> (Table Header) pone el texto en <strong>negrita</strong> y <strong>centrado</strong> automáticamente. Úsalo para títulos de columna.</p>
+                  </div>
+                </div>
+              
+                <div class="code-block rounded-xl p-5 font-mono text-sm leading-relaxed overflow-auto">
+<pre><span class="tag">&lt;table</span> <span class="attr">border</span>=<span class="value">"1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Nombre<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Edad<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Ciudad<span class="tag">&lt;/th&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Ana<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>25<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Madrid<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Luis<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>30<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Barcelona<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+                </div>
+              </div>
+              
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2 text-slate-400 mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                  <span class="text-sm font-medium">Resultado Visual</span>
+                </div>
+                
+                <div class="flex-1 flex items-center justify-center bg-white/5 rounded-xl p-8 border border-slate-700">
+                  <table style="border-collapse: collapse; font-size: 1.1rem;">
+                    <tr>
+                      <th style="border: 2px solid #8b5cf6; padding: 12px 24px; background: #4c1d95; font-weight: bold;">Nombre</th>
+                      <th style="border: 2px solid #8b5cf6; padding: 12px 24px; background: #4c1d95; font-weight: bold;">Edad</th>
+                      <th style="border: 2px solid #8b5cf6; padding: 12px 24px; background: #4c1d95; font-weight: bold;">Ciudad</th>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #6366f1; padding: 12px 24px; background: #1e1b4b;">Ana</td>
+                      <td style="border: 2px solid #6366f1; padding: 12px 24px; background: #1e1b4b; text-align: center;">25</td>
+                      <td style="border: 2px solid #6366f1; padding: 12px 24px; background: #1e1b4b;">Madrid</td>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #6366f1; padding: 12px 24px; background: #1e1b4b;">Luis</td>
+                      <td style="border: 2px solid #6366f1; padding: 12px 24px; background: #1e1b4b; text-align: center;">30</td>
+                      <td style="border: 2px solid #6366f1; padding: 12px 24px; background: #1e1b4b;">Barcelona</td>
+                    </tr>
+                  </table>
+                </div>
+                
+                <div class="mt-4 flex items-center gap-4">
+                  <div class="flex items-center gap-2">
+                    <span class="arrow-pointer text-violet-400">→</span>
+                    <span class="px-3 py-1 rounded bg-violet-900 text-violet-200 font-bold text-sm">Negrita</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="arrow-pointer text-violet-400">→</span>
+                    <span class="px-3 py-1 rounded bg-violet-900 text-violet-200 text-sm">Centrado automático</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      // Slide 5 - Estructura semántica
+      {
+        id: 'semantic-structure',
+        content: `
+          <div class="h-full flex flex-col p-12" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-teal-500/20 text-teal-400 font-bold">3</div>
+              <h2 class="text-3xl font-bold">Estructura Semántica</h2>
+              <span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-400 text-sm">Buenas prácticas</span>
+            </div>
+            
+            <div class="flex-1 grid grid-cols-2 gap-8">
+              <div class="space-y-4">
+                <div class="grid grid-cols-1 gap-3 mb-4">
+                  <div class="flex items-center gap-3 p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/30">
+                    <code class="px-2 py-1 rounded bg-cyan-500/20 text-cyan-400 font-mono text-sm">&lt;thead&gt;</code>
+                    <span class="text-cyan-200 text-sm">Agrupa las filas de encabezado</span>
+                  </div>
+                  <div class="flex items-center gap-3 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+                    <code class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-400 font-mono text-sm">&lt;tbody&gt;</code>
+                    <span class="text-emerald-200 text-sm">Agrupa las filas de datos</span>
+                  </div>
+                  <div class="flex items-center gap-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
+                    <code class="px-2 py-1 rounded bg-amber-500/20 text-amber-400 font-mono text-sm">&lt;tfoot&gt;</code>
+                    <span class="text-amber-200 text-sm">Agrupa filas de pie (totales)</span>
+                  </div>
+                </div>
+              
+                <div class="code-block rounded-xl p-4 font-mono text-xs leading-relaxed overflow-auto max-h-64">
+<pre><span class="tag">&lt;table</span> <span class="attr">border</span>=<span class="value">"1"</span><span class="tag">&gt;</span>
+  <span class="comment">&lt;!-- Encabezados --&gt;</span>
+  <span class="tag">&lt;thead&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Producto<span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Precio<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/thead&gt;</span>
+  <span class="comment">&lt;!-- Cuerpo de datos --&gt;</span>
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Laptop<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>$999<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>Mouse<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>$25<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tbody&gt;</span>
+  <span class="comment">&lt;!-- Pie con totales --&gt;</span>
+  <span class="tag">&lt;tfoot&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th&gt;</span>Total<span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;td&gt;</span>$1024<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tfoot&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+                </div>
+              </div>
+              
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2 text-slate-400 mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                  </svg>
+                  <span class="text-sm font-medium">¿Por qué usar estructura semántica?</span>
+                </div>
+                
+                <div class="space-y-3 mb-6">
+                  <div class="flex items-start gap-3 p-3 rounded-lg bg-slate-800/50">
+                    <span class="text-xl">♿</span>
+                    <p class="text-sm text-slate-300">Mejora la <strong class="text-white">accesibilidad</strong> para lectores de pantalla</p>
+                  </div>
+                  <div class="flex items-start gap-3 p-3 rounded-lg bg-slate-800/50">
+                    <span class="text-xl">🎨</span>
+                    <p class="text-sm text-slate-300">Facilita aplicar <strong class="text-white">estilos CSS</strong> por sección</p>
+                  </div>
+                  <div class="flex items-start gap-3 p-3 rounded-lg bg-slate-800/50">
+                    <span class="text-xl">📱</span>
+                    <p class="text-sm text-slate-300">Permite que el <strong class="text-white">encabezado se repita</strong> al imprimir</p>
+                  </div>
+                </div>
+                
+                <div class="flex-1 flex items-center justify-center bg-white/5 rounded-xl p-6 border border-slate-700">
+                  <table style="border-collapse: collapse; font-size: 1rem;">
+                    <thead>
+                      <tr>
+                        <th style="border: 2px solid #06b6d4; padding: 10px 20px; background: #164e63; font-weight: bold;">Producto</th>
+                        <th style="border: 2px solid #06b6d4; padding: 10px 20px; background: #164e63; font-weight: bold;">Precio</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td style="border: 2px solid #10b981; padding: 10px 20px; background: #064e3b;">Laptop</td>
+                        <td style="border: 2px solid #10b981; padding: 10px 20px; background: #064e3b; text-align: right;">$999</td>
+                      </tr>
+                      <tr>
+                        <td style="border: 2px solid #10b981; padding: 10px 20px; background: #064e3b;">Mouse</td>
+                        <td style="border: 2px solid #10b981; padding: 10px 20px; background: #064e3b; text-align: right;">$25</td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <th style="border: 2px solid #f59e0b; padding: 10px 20px; background: #78350f; font-weight: bold;">Total</th>
+                        <td style="border: 2px solid #f59e0b; padding: 10px 20px; background: #78350f; font-weight: bold; text-align: right;">$1024</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      // Slide 6 - colspan
+      {
+        id: 'colspan',
+        content: `
+          <div class="h-full flex flex-col p-12" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-orange-500/20 text-orange-400 font-bold">4</div>
+              <h2 class="text-3xl font-bold">colspan - Fusionar Columnas</h2>
+              <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-sm">Ejemplo</span>
+            </div>
+            
+            <div class="flex-1 grid grid-cols-2 gap-8">
+              <div class="space-y-4">
+                <div class="flex items-start gap-3 p-4 rounded-lg bg-orange-500/10 border border-orange-500/30 mb-4">
+                  <span class="text-2xl">↔️</span>
+                  <div>
+                    <p class="text-orange-200 font-medium">¿Qué hace colspan?</p>
+                    <p class="text-orange-200/70 text-sm mt-1">Permite que una celda <strong>ocupe varias columnas</strong>. El valor indica cuántas columnas abarcará.</p>
+                  </div>
+                </div>
+              
+                <div class="code-block rounded-xl p-4 font-mono text-xs leading-relaxed overflow-auto">
+<pre><span class="tag">&lt;table</span> <span class="attr">border</span>=<span class="value">"1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;th</span> <span class="attr">colspan</span>=<span class="value">"3"</span><span class="tag">&gt;</span>Horario Semanal<span class="tag">&lt;/th&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Lunes<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Martes<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Miércoles<span class="tag">&lt;/th&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Matemáticas<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Historia<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Ciencias<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+                </div>
+                
+                <div class="flex items-center gap-2 p-3 rounded-lg bg-slate-800/50 mt-4">
+                  <span class="arrow-pointer text-orange-400">→</span>
+                  <code class="text-orange-300 font-mono text-sm">colspan="3"</code>
+                  <span class="text-slate-400 text-sm">= ocupa 3 columnas</span>
+                </div>
+              </div>
+              
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2 text-slate-400 mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                  </svg>
+                  <span class="text-sm font-medium">Diagrama Visual</span>
+                </div>
+                
+                <div class="bg-slate-800/30 rounded-xl p-6 mb-4">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex">
+                      <div class="flex-1 bg-orange-500/30 border-2 border-orange-500 rounded-t-lg p-3 text-center font-bold text-orange-200">
+                        Horario Semanal <span class="text-xs font-normal">(colspan="3")</span>
+                      </div>
+                    </div>
+                    <div class="flex gap-1">
+                      <div class="flex-1 bg-violet-500/20 border border-violet-500 p-2 text-center text-sm">Lunes</div>
+                      <div class="flex-1 bg-violet-500/20 border border-violet-500 p-2 text-center text-sm">Martes</div>
+                      <div class="flex-1 bg-violet-500/20 border border-violet-500 p-2 text-center text-sm">Miércoles</div>
+                    </div>
+                    <div class="flex gap-1">
+                      <div class="flex-1 bg-slate-700/50 border border-slate-600 p-2 text-center text-sm">Matemáticas</div>
+                      <div class="flex-1 bg-slate-700/50 border border-slate-600 p-2 text-center text-sm">Historia</div>
+                      <div class="flex-1 bg-slate-700/50 border border-slate-600 p-2 text-center text-sm">Ciencias</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="flex-1 flex items-center justify-center bg-white/5 rounded-xl p-6 border border-slate-700">
+                  <table style="border-collapse: collapse; font-size: 0.95rem;">
+                    <tr>
+                      <th colspan="3" style="border: 2px solid #f97316; padding: 12px 20px; background: #7c2d12; font-weight: bold; text-align: center;">Horario Semanal</th>
+                    </tr>
+                    <tr>
+                      <th style="border: 2px solid #8b5cf6; padding: 10px 20px; background: #4c1d95;">Lunes</th>
+                      <th style="border: 2px solid #8b5cf6; padding: 10px 20px; background: #4c1d95;">Martes</th>
+                      <th style="border: 2px solid #8b5cf6; padding: 10px 20px; background: #4c1d95;">Miércoles</th>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #6366f1; padding: 10px 20px; background: #1e1b4b;">Matemáticas</td>
+                      <td style="border: 2px solid #6366f1; padding: 10px 20px; background: #1e1b4b;">Historia</td>
+                      <td style="border: 2px solid #6366f1; padding: 10px 20px; background: #1e1b4b;">Ciencias</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      // Slide 7 - rowspan
+      {
+        id: 'rowspan',
+        content: `
+          <div class="h-full flex flex-col p-12" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-pink-500/20 text-pink-400 font-bold">5</div>
+              <h2 class="text-3xl font-bold">rowspan - Fusionar Filas</h2>
+              <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-400 text-sm">Ejemplo</span>
+            </div>
+            
+            <div class="flex-1 grid grid-cols-2 gap-8">
+              <div class="space-y-4">
+                <div class="flex items-start gap-3 p-4 rounded-lg bg-pink-500/10 border border-pink-500/30 mb-4">
+                  <span class="text-2xl">↕️</span>
+                  <div>
+                    <p class="text-pink-200 font-medium">¿Qué hace rowspan?</p>
+                    <p class="text-pink-200/70 text-sm mt-1">Permite que una celda <strong>ocupe varias filas</strong>. El valor indica cuántas filas abarcará.</p>
+                  </div>
+                </div>
+              
+                <div class="code-block rounded-xl p-4 font-mono text-xs leading-relaxed overflow-auto">
+<pre><span class="tag">&lt;table</span> <span class="attr">border</span>=<span class="value">"1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Turno<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Empleado<span class="tag">&lt;/th&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;td</span> <span class="attr">rowspan</span>=<span class="value">"2"</span><span class="tag">&gt;</span>Mañana<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>María<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="comment">&lt;!-- Sin &lt;td&gt; para Turno --&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Pedro<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Tarde<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Juan<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+                </div>
+                
+                <div class="flex items-start gap-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
+                  <svg class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                  </svg>
+                  <p class="text-amber-200/80 text-sm"><strong>¡Importante!</strong> La fila que se "fusiona hacia abajo" NO debe tener esa celda.</p>
+                </div>
+              </div>
+              
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2 text-slate-400 mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                  </svg>
+                  <span class="text-sm font-medium">Diagrama Visual</span>
+                </div>
+                
+                <div class="bg-slate-800/30 rounded-xl p-6 mb-4">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex gap-1">
+                      <div class="w-24 bg-violet-500/20 border border-violet-500 p-2 text-center text-sm font-bold">Turno</div>
+                      <div class="flex-1 bg-violet-500/20 border border-violet-500 p-2 text-center text-sm font-bold">Empleado</div>
+                    </div>
+                    <div class="flex gap-1">
+                      <div class="w-24 bg-pink-500/30 border-2 border-pink-500 p-2 text-center text-sm flex items-center justify-center" style="height: 72px;">
+                        Mañana<br><span class="text-xs">(rowspan="2")</span>
+                      </div>
+                      <div class="flex-1 flex flex-col gap-1">
+                        <div class="bg-slate-700/50 border border-slate-600 p-2 text-center text-sm">María</div>
+                        <div class="bg-slate-700/50 border border-slate-600 p-2 text-center text-sm">Pedro</div>
+                      </div>
+                    </div>
+                    <div class="flex gap-1">
+                      <div class="w-24 bg-slate-700/50 border border-slate-600 p-2 text-center text-sm">Tarde</div>
+                      <div class="flex-1 bg-slate-700/50 border border-slate-600 p-2 text-center text-sm">Juan</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="flex-1 flex items-center justify-center bg-white/5 rounded-xl p-6 border border-slate-700">
+                  <table style="border-collapse: collapse; font-size: 0.95rem;">
+                    <tr>
+                      <th style="border: 2px solid #8b5cf6; padding: 10px 24px; background: #4c1d95;">Turno</th>
+                      <th style="border: 2px solid #8b5cf6; padding: 10px 24px; background: #4c1d95;">Empleado</th>
+                    </tr>
+                    <tr>
+                      <td rowspan="2" style="border: 2px solid #ec4899; padding: 10px 24px; background: #831843; text-align: center; vertical-align: middle;">Mañana</td>
+                      <td style="border: 2px solid #6366f1; padding: 10px 24px; background: #1e1b4b;">María</td>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #6366f1; padding: 10px 24px; background: #1e1b4b;">Pedro</td>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #6366f1; padding: 10px 24px; background: #1e1b4b; text-align: center;">Tarde</td>
+                      <td style="border: 2px solid #6366f1; padding: 10px 24px; background: #1e1b4b;">Juan</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      // Slide 8 - colspan y rowspan combinados
+      {
+        id: 'combined',
+        content: `
+          <div class="h-full flex flex-col p-12" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-500/20 text-cyan-400 font-bold">6</div>
+              <h2 class="text-3xl font-bold">colspan + rowspan Combinados</h2>
+              <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-400 text-sm">Avanzado</span>
+            </div>
+            
+            <div class="flex-1 grid grid-cols-2 gap-6">
+              <div class="space-y-4">
+                <div class="code-block rounded-xl p-4 font-mono text-xs leading-relaxed overflow-auto max-h-80">
+<pre><span class="tag">&lt;table</span> <span class="attr">border</span>=<span class="value">"1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;th</span> <span class="attr">colspan</span>=<span class="value">"3"</span><span class="tag">&gt;</span>Ficha del Empleado<span class="tag">&lt;/th&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;td</span> <span class="attr">rowspan</span>=<span class="value">"3"</span><span class="tag">&gt;</span>📷 Foto<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Nombre:<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Pedro García<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Cargo:<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Desarrollador<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Email:<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;td&gt;</span>pedro@empresa.com<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+                </div>
+                
+                <div class="flex items-start gap-3 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+                  <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <div>
+                    <p class="text-emerald-200 font-medium text-sm">💡 Tip para imágenes locales</p>
+                    <p class="text-emerald-200/70 text-xs mt-1">Usa: <code class="bg-slate-800 px-1 rounded">&lt;img src="foto.jpg" alt="Foto"&gt;</code></p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2 text-slate-400 mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                  <span class="text-sm font-medium">Resultado Visual</span>
+                </div>
+                
+                <div class="flex-1 flex items-center justify-center bg-white/5 rounded-xl p-6 border border-slate-700">
+                  <table style="border-collapse: collapse; font-size: 0.9rem;">
+                    <tr>
+                      <th colspan="3" style="border: 2px solid #06b6d4; padding: 12px 20px; background: #164e63; font-weight: bold; text-align: center;">Ficha del Empleado</th>
+                    </tr>
+                    <tr>
+                      <td rowspan="3" style="border: 2px solid #8b5cf6; padding: 20px; background: #3730a3; text-align: center; vertical-align: middle;">
+                        <div class="w-20 h-20 rounded-lg bg-slate-700 flex items-center justify-center text-4xl">👤</div>
+                      </td>
+                      <th style="border: 2px solid #6366f1; padding: 10px 16px; background: #4c1d95; text-align: right;">Nombre:</th>
+                      <td style="border: 2px solid #6366f1; padding: 10px 16px; background: #1e1b4b;">Pedro García</td>
+                    </tr>
+                    <tr>
+                      <th style="border: 2px solid #6366f1; padding: 10px 16px; background: #4c1d95; text-align: right;">Cargo:</th>
+                      <td style="border: 2px solid #6366f1; padding: 10px 16px; background: #1e1b4b;">Desarrollador</td>
+                    </tr>
+                    <tr>
+                      <th style="border: 2px solid #6366f1; padding: 10px 16px; background: #4c1d95; text-align: right;">Email:</th>
+                      <td style="border: 2px solid #6366f1; padding: 10px 16px; background: #1e1b4b;">pedro@empresa.com</td>
+                    </tr>
+                  </table>
+                </div>
+                
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                  <div class="flex items-center gap-2 p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30">
+                    <span class="text-cyan-400">↔️</span>
+                    <span class="text-xs text-cyan-200">colspan="3" en título</span>
+                  </div>
+                  <div class="flex items-center gap-2 p-2 rounded-lg bg-violet-500/10 border border-violet-500/30">
+                    <span class="text-violet-400">↕️</span>
+                    <span class="text-xs text-violet-200">rowspan="3" en foto</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      // Slide 9 - Resumen de etiquetas
+      {
+        id: 'summary',
+        content: `
+          <div class="h-full flex flex-col p-12" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
+            <div class="flex items-center gap-4 mb-8">
+              <div class="w-12 h-12 rounded-xl bg-violet-500/20 flex items-center justify-center">
+                <span class="text-2xl">📋</span>
+              </div>
+              <h2 class="text-4xl font-bold">Resumen de Etiquetas</h2>
+            </div>
+            
+            <div class="flex-1 flex items-center justify-center">
+              <div class="w-full max-w-4xl">
+                <table style="width: 100%; border-collapse: collapse; font-size: 1rem;">
+                  <thead>
+                    <tr>
+                      <th style="border: 2px solid #7c3aed; padding: 16px 24px; background: #4c1d95; text-align: left; width: 35%;">Etiqueta</th>
+                      <th style="border: 2px solid #7c3aed; padding: 16px 24px; background: #4c1d95; text-align: left;">Para qué sirve</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #1e1b4b;"><code class="px-2 py-1 rounded bg-pink-500/20 text-pink-400 font-mono">&lt;table&gt;</code></td>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #1e1b4b;">Define el contenedor de la tabla</td>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #252149;"><code class="px-2 py-1 rounded bg-cyan-500/20 text-cyan-400 font-mono">&lt;tr&gt;</code></td>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #252149;">Define una fila (Table Row)</td>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #1e1b4b;"><code class="px-2 py-1 rounded bg-lime-500/20 text-lime-400 font-mono">&lt;td&gt;</code></td>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #1e1b4b;">Define una celda de datos</td>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #252149;"><code class="px-2 py-1 rounded bg-violet-500/20 text-violet-400 font-mono">&lt;th&gt;</code></td>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #252149;">Define un encabezado (negrita + centrado)</td>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #1e1b4b;"><code class="px-2 py-1 rounded bg-teal-500/20 text-teal-400 font-mono">&lt;thead&gt;</code></td>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #1e1b4b;">Agrupa filas de encabezado</td>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #252149;"><code class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-400 font-mono">&lt;tbody&gt;</code></td>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #252149;">Agrupa filas de contenido</td>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #1e1b4b;"><code class="px-2 py-1 rounded bg-amber-500/20 text-amber-400 font-mono">&lt;tfoot&gt;</code></td>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #1e1b4b;">Agrupa filas de pie (totales)</td>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #252149;"><code class="px-2 py-1 rounded bg-orange-500/20 text-orange-400 font-mono">colspan</code></td>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #252149;">Celda que abarca múltiples columnas ↔️</td>
+                    </tr>
+                    <tr>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #1e1b4b;"><code class="px-2 py-1 rounded bg-pink-500/20 text-pink-400 font-mono">rowspan</code></td>
+                      <td style="border: 2px solid #4c1d95; padding: 12px 24px; background: #1e1b4b;">Celda que abarca múltiples filas ↕️</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      // Slide 10 - Ejercicio práctico
+      {
+        id: 'exercise',
+        content: `
+          <div class="h-full flex flex-col p-12" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
+            <div class="flex items-center gap-4 mb-8">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+                <span class="text-2xl">✏️</span>
+              </div>
+              <h2 class="text-4xl font-bold">Ejercicio Práctico</h2>
+            </div>
+            
+            <div class="flex-1 grid grid-cols-2 gap-8">
+              <div class="space-y-6">
+                <div class="highlight-box rounded-xl p-6">
+                  <h3 class="text-xl font-semibold text-emerald-400 mb-4 flex items-center gap-2">
+                    <span>🎯</span> Tu Misión
+                  </h3>
+                  <p class="text-lg text-slate-200 leading-relaxed">
+                    Crea una tabla de <strong class="text-white">horario escolar semanal</strong> que incluya:
+                  </p>
+                </div>
+                
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3 p-4 rounded-lg bg-slate-800/50 border border-slate-700">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">1</div>
+                    <span class="text-slate-200">Usa <code class="px-2 py-1 rounded bg-violet-500/20 text-violet-400 font-mono">&lt;th&gt;</code> para los encabezados</span>
+                  </div>
+                  <div class="flex items-center gap-3 p-4 rounded-lg bg-slate-800/50 border border-slate-700">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">2</div>
+                    <span class="text-slate-200">Organiza con <code class="px-2 py-1 rounded bg-teal-500/20 text-teal-400 font-mono">&lt;thead&gt;</code> y <code class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-400 font-mono">&lt;tbody&gt;</code></span>
+                  </div>
+                  <div class="flex items-center gap-3 p-4 rounded-lg bg-slate-800/50 border border-slate-700">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">3</div>
+                    <span class="text-slate-200">Incluye al menos un <code class="px-2 py-1 rounded bg-orange-500/20 text-orange-400 font-mono">colspan</code> para un título</span>
+                  </div>
+                  <div class="flex items-center gap-3 p-4 rounded-lg bg-slate-800/50 border border-slate-700">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">4</div>
+                    <span class="text-slate-200">Días de lunes a viernes con 3-4 materias</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2 text-slate-400 mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                  </svg>
+                  <span class="text-sm font-medium">Ejemplo de Resultado</span>
+                </div>
+                
+                <div class="flex-1 flex items-center justify-center bg-white/5 rounded-xl p-4 border border-slate-700 overflow-auto">
+                  <table style="border-collapse: collapse; font-size: 0.75rem;">
+                    <thead>
+                      <tr>
+                        <th colspan="6" style="border: 2px solid #10b981; padding: 10px 16px; background: #065f46; font-weight: bold; text-align: center;">📚 Mi Horario Escolar</th>
+                      </tr>
+                      <tr>
+                        <th style="border: 2px solid #6366f1; padding: 8px 12px; background: #4c1d95;">Hora</th>
+                        <th style="border: 2px solid #6366f1; padding: 8px 12px; background: #4c1d95;">Lun</th>
+                        <th style="border: 2px solid #6366f1; padding: 8px 12px; background: #4c1d95;">Mar</th>
+                        <th style="border: 2px solid #6366f1; padding: 8px 12px; background: #4c1d95;">Mié</th>
+                        <th style="border: 2px solid #6366f1; padding: 8px 12px; background: #4c1d95;">Jue</th>
+                        <th style="border: 2px solid #6366f1; padding: 8px 12px; background: #4c1d95;">Vie</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td style="border: 2px solid #4c1d95; padding: 8px 12px; background: #312e81; font-weight: bold;">8:00</td>
+                        <td style="border: 2px solid #4c1d95; padding: 8px 12px; background: #1e1b4b;">Mate</td>
+                        <td style="border: 2px solid #4c1d95; padding: 8px 12px; background: #1e1b4b;">Lengua</td>
+                        <td style="border: 2px solid #4c1d95; padding: 8px 12px; background: #1e1b4b;">Mate</td>
+                        <td style="border: 2px solid #4c1d95; padding: 8px 12px; background: #1e1b4b;">Inglés</td>
+                        <td style="border: 2px solid #4c1d95; padding: 8px 12px; background: #1e1b4b;">Mate</td>
+                      </tr>
+                      <tr>
+                        <td style="border: 2px solid #4c1d95; padding: 8px 12px; background: #312e81; font-weight: bold;">9:00</td>
+                        <td style="border: 2px solid #4c1d95; padding: 8px 12px; background: #1e1b4b;">Historia</td>
+                        <td style="border: 2px solid #4c1d95; padding: 8px 12px; background: #1e1b4b;">Ciencias</td>
+                        <td style="border: 2px solid #4c1d95; padding: 8px 12px; background: #1e1b4b;">Arte</td>
+                        <td style="border: 2px solid #4c1d95; padding: 8px 12px; background: #1e1b4b;">Lengua</td>
+                        <td style="border: 2px solid #4c1d95; padding: 8px 12px; background: #1e1b4b;">Ed. Física</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                
+                <div class="mt-4 flex items-center gap-3 p-4 rounded-lg bg-violet-500/10 border border-violet-500/30">
+                  <span class="text-2xl">💪</span>
+                  <p class="text-violet-200 text-sm">
+                    <strong>¡Extra!</strong> Intenta agregar un <code class="px-1 rounded bg-slate-800">rowspan</code> para el recreo
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    function renderSlide(index) {
+      const container = document.getElementById('slidesContainer');
+      container.innerHTML = slides[index].content;
+      updateSlideIndicators();
+      updateNavButtons();
+      document.getElementById('currentSlideNum').textContent = index + 1;
+      
+      // Update editable content from config
+      if (index === 0) {
+        const mainTitle = document.getElementById('mainTitle');
+        const mainSubtitle = document.getElementById('mainSubtitle');
+        if (mainTitle) mainTitle.textContent = config.main_title || defaultConfig.main_title;
+        if (mainSubtitle) mainSubtitle.textContent = config.subtitle || defaultConfig.subtitle;
+      }
+    }
+
+    function updateSlideIndicators() {
+      const container = document.getElementById('slideIndicators');
+      container.innerHTML = '';
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = `slide-indicator w-2 h-2 rounded-full ${i === currentSlide ? 'active bg-violet-500' : 'bg-slate-600 hover:bg-slate-500'}`;
+        dot.onclick = () => goToSlide(i);
+        container.appendChild(dot);
+      });
+    }
+
+    function updateNavButtons() {
+      document.getElementById('prevBtn').disabled = currentSlide === 0;
+      document.getElementById('nextBtn').textContent = currentSlide === slides.length - 1 ? '¡Fin!' : 'Siguiente';
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < slides.length) {
+        currentSlide = index;
+        renderSlide(currentSlide);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        renderSlide(currentSlide);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide(currentSlide);
+      }
+    }
+
+    // Event listeners
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Initialize SDK
+    document.getElementById('totalSlides').textContent = slides.length;
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          renderSlide(currentSlide);
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.primary_color || defaultConfig.primary_color,
+              set: (v) => { cfg.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+            },
+            {
+              get: () => cfg.secondary_color || defaultConfig.secondary_color,
+              set: (v) => { cfg.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+            },
+            {
+              get: () => cfg.accent_color || defaultConfig.accent_color,
+              set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+            },
+            {
+              get: () => cfg.highlight_color || defaultConfig.highlight_color,
+              set: (v) => { cfg.highlight_color = v; window.elementSdk.setConfig({ highlight_color: v }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => cfg.font_family || defaultConfig.font_family,
+            set: (v) => { cfg.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => cfg.font_size || defaultConfig.font_size,
+            set: (v) => { cfg.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['main_title', cfg.main_title || defaultConfig.main_title],
+          ['subtitle', cfg.subtitle || defaultConfig.subtitle]
+        ])
+      });
+    }
+
+    // Initial render
+    renderSlide(0);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d33f9ff86c6cc74',t:'MTc3MTk4ODY3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
